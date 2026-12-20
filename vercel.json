@@ -2,16 +2,24 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/api/:path*",
-      "destination": "https://rapidquiz-backend.vercel.app/api/:path*"
+      "source": "/api",
+      "destination": "https://rapidquiz-backend.vercel.app/api/"
     },
     {
-      "source": "/admin/:path*",
-      "destination": "https://rapidquiz-backend.vercel.app/admin/:path*"
+      "source": "/api/(.*)",
+      "destination": "https://rapidquiz-backend.vercel.app/api/$1"
     },
     {
-      "source": "/static/:path*",
-      "destination": "https://rapidquiz-backend.vercel.app/static/:path*"
+      "source": "/admin",
+      "destination": "https://rapidquiz-backend.vercel.app/admin/"
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": "https://rapidquiz-backend.vercel.app/admin/$1"
+    },
+    {
+      "source": "/static/(.*)",
+      "destination": "https://rapidquiz-backend.vercel.app/static/$1"
     },
     {
       "source": "/(.*)",
